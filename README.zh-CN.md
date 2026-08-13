@@ -16,11 +16,20 @@
 
 ## 安装
 
+从 GitHub 仓库安装（pnpm 的 `github:` 形式是
+`git+ssh://git@github.com/smanx/dsh-conversation-indicator.git#main` 的简写）：
+
+```sh
+dsh plugin --profile web add github:smanx/dsh-conversation-indicator#main
+```
+
+首次安装后需要重启一次 Web 服务器，让启动清单把新的客户端 bundle 编进去，然后刷新页面。当前会话内容超过一屏时胶囊面板就会出现（对话区没有溢出时自动隐藏）。更新插件时重新执行同一条命令即可——pnpm 会按 git 依赖重新解析到最新提交。
+
+开发时如果希望直接使用本地工作目录（改完代码刷新即可，无需重新安装），可以把 profile 指向本地路径：
+
 ```sh
 dsh plugin --profile web add file:C:/mydata/codes/dsh-conversation-indicator
 ```
-
-首次安装后需要重启一次 Web 服务器，让启动清单把新的客户端 bundle 编进去，然后刷新页面。当前会话内容超过一屏时胶囊面板就会出现（对话区没有溢出时自动隐藏）。之后每次重新构建只需要刷新页面——服务器直接从磁盘提供 `lib/client.js`。
 
 ## 配置项
 

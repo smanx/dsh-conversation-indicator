@@ -23,15 +23,25 @@ no-op; the whole plugin is the client bundle served at
 
 ## Install
 
+From the GitHub repository (pnpm's `github:` git-dependency shorthand for
+`git+ssh://git@github.com/smanx/dsh-conversation-indicator.git#main`):
+
 ```sh
-dsh plugin --profile web add file:C:/mydata/codes/dsh-conversation-indicator
+dsh plugin --profile web add github:smanx/dsh-conversation-indicator#main
 ```
 
 Restart the web server once so the boot manifest composes the new client
 bundle, then refresh the page. The pill appears as soon as the current session
 has more than one screen of content (it hides when the transcript does not
-overflow). After a rebuild, only a page refresh is needed — the server serves
-`lib/client.js` from disk.
+overflow). To update, run the same command again — pnpm re-resolves the git
+dependency to the latest commit.
+
+For development against the working tree (live rebuilds, no re-install), point
+the profile at the local checkout instead:
+
+```sh
+dsh plugin --profile web add file:C:/mydata/codes/dsh-conversation-indicator
+```
 
 ## Options
 

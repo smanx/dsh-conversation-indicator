@@ -9,6 +9,10 @@ are not marked. Clicking a marker smooth-scrolls
 the transcript so that conversation lands near the top, so you can jump around
 a long session without dragging the scrollbar or scrolling past tool spam.
 
+![Screenshot: the indicator pill on the right edge of the transcript](image.png)
+
+*Hover a marker for the summary tooltip; click it to jump to that conversation.*
+
 ```
 browser: watches [data-conversation-scroll] (the app's transcript scrollport)
          -> reads [data-chat-anchor-key] rows, filtered by data-chat-flow-kind

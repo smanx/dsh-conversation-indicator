@@ -1,0 +1,12 @@
+{
+  "name": "dsh-conversation-indicator",
+  "description": "Clickable conversation markers along the transcript scrollbar",
+  "version": "0.1.0",
+  "entry": {
+    "name": "dsh-conversation-indicator",
+    "inject": []
+  },
+  "client": {
+    "platform": "web"
+  }
+}

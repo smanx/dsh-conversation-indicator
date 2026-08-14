@@ -21,6 +21,8 @@ const CSS = `
   box-shadow: 0 2px 12px rgba(0, 0, 0, 0.22);
   opacity: 0;
   visibility: hidden;
+  /* Default durations; rail.ts overrides the duration per direction
+     (200ms fade-in, fadeOutMs fade-out). */
   transition: opacity 200ms ease, visibility 200ms;
 }
 .${MARKER_CLASS} {

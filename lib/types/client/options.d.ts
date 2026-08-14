@@ -31,8 +31,10 @@ export interface IndicatorOptions {
     /** Hot zone around the panel (px) that reveals it while the pointer is near. */
     hoverZoneX: number;
     hoverZoneY: number;
-    /** Ms of no pointer/scroll activity before the panel fades out. */
+    /** Ms of no pointer activity before the panel starts fading out. */
     idleHideMs: number;
+    /** Panel fade-out animation duration in ms (fade-in stays at 200ms). */
+    fadeOutMs: number;
 }
 export declare const DEFAULT_OPTIONS: IndicatorOptions;
 /** Load persisted options, tolerating a broken or unavailable store. */

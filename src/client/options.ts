@@ -32,8 +32,10 @@ export interface IndicatorOptions {
   /** Hot zone around the panel (px) that reveals it while the pointer is near. */
   hoverZoneX: number
   hoverZoneY: number
-  /** Ms of no pointer/scroll activity before the panel fades out. */
+  /** Ms of no pointer activity before the panel starts fading out. */
   idleHideMs: number
+  /** Panel fade-out animation duration in ms (fade-in stays at 200ms). */
+  fadeOutMs: number
 }
 
 const STORAGE_KEY = 'dsh-conversation-indicator.options'
@@ -53,7 +55,8 @@ export const DEFAULT_OPTIONS: IndicatorOptions = {
   scrollPadding: 12,
   hoverZoneX: 28,
   hoverZoneY: 24,
-  idleHideMs: 900,
+  idleHideMs: 450,
+  fadeOutMs: 400,
 }
 
 const NUMBER_KEYS = [
@@ -68,6 +71,7 @@ const NUMBER_KEYS = [
   'hoverZoneX',
   'hoverZoneY',
   'idleHideMs',
+  'fadeOutMs',
 ] as const
 
 function isOptions(value: unknown): value is Partial<IndicatorOptions> {

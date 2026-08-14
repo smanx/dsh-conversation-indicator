@@ -8,9 +8,12 @@
  * (appended to <body>, viewport-fixed) vertically centered on the scrollport's
  * right side, just left of the scrollbar; each marked row gets one marker bar
  * positioned proportionally to its place in the scroll content, compressed
- * into the pill. Hovering a marker shows a summary tooltip (kind label + the
- * row's text, stripped of UI chrome); clicking a marker scrolls the
- * transcript so that conversation lands near the top.
+ * into the pill. The pill stays hidden while the transcript scrolls or
+ * streams — it reveals only when the pointer moves near it (hot zone around
+ * the panel) and fades out once the pointer leaves. Hovering a marker shows a
+ * summary tooltip (kind label + the row's text, stripped of UI chrome);
+ * clicking a marker scrolls the transcript so that conversation lands near
+ * the top.
  */
 import { contentRatio, hasOverflow, markerTop, panelHeightFor, scrollTarget } from './geometry.ts'
 import { detectLanguage, kindLabel, shouldMark, type Language } from './kind.ts'
@@ -21,6 +24,9 @@ import { Tooltip } from './tooltip.ts'
 
 export const SCROLLPORT_SELECTOR = '[data-conversation-scroll]'
 export const ROW_SELECTOR = '[data-chat-anchor-key]'
+
+/** Panel fade-in duration in ms (the fade-out duration is the `fadeOutMs` option). */
+const FADE_IN_MS = 200
 
 interface RowTarget {
   readonly element: HTMLElement
@@ -70,8 +76,8 @@ export class Rail {
     this.overlay.style.visibility = 'hidden'
     this.tooltip = new Tooltip()
     this.onScroll = () => {
-      this.showPanel()
-      this.schedulePanelHide()
+      // Scrolling / streaming only repositions the markers; it must never
+      // reveal the panel — the pill is hover-only.
       this.schedule()
     }
     this.onResize = () => this.schedule()
@@ -131,6 +137,7 @@ export class Rail {
     }
     if (this.panelShown) return
     this.panelShown = true
+    this.overlay.style.transitionDuration = `${FADE_IN_MS}ms`
     this.overlay.style.visibility = 'visible'
     this.overlay.style.opacity = '1'
   }
@@ -149,6 +156,7 @@ export class Rail {
     if (!this.panelShown) return
     this.panelShown = false
     this.hideSummary()
+    this.overlay.style.transitionDuration = `${this.options.fadeOutMs}ms`
     this.overlay.style.visibility = 'hidden'
     this.overlay.style.opacity = '0'
   }

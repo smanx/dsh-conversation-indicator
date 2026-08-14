@@ -190,7 +190,7 @@ describe('Rail', () => {
     rail.dispose()
   })
 
-  it('keeps the panel hidden until hover or scroll, then fades it out when idle', () => {
+  it('keeps the panel hidden until hover; scrolling never reveals it', () => {
     vi.useFakeTimers()
     try {
       const scrollport = makeScrollport()
@@ -210,23 +210,29 @@ describe('Rail', () => {
       expect(overlay.style.opacity).toBe('0') // …but invisible by default
       expect(overlay.style.visibility).toBe('hidden')
 
+      // Scrolling (or DOM mutations while streaming) must NOT reveal it.
+      scrollport.dispatchEvent(new Event('scroll'))
+      expect(overlay.style.opacity).toBe('0')
+      expect(overlay.style.visibility).toBe('hidden')
+
       // Moving the pointer near the panel reveals it.
       document.body.dispatchEvent(new MouseEvent('mousemove', { clientX: 380, clientY: 400, bubbles: true }))
       expect(overlay.style.opacity).toBe('1')
       expect(overlay.style.visibility).toBe('visible')
 
       // Leaving the zone starts the idle countdown; the panel stays visible
-      // while it counts, then fades out.
+      // while it counts, then fades out with the configured fade-out duration.
       document.body.dispatchEvent(new MouseEvent('mousemove', { clientX: 100, clientY: 100, bubbles: true }))
       expect(overlay.style.opacity).toBe('1')
       vi.advanceTimersByTime(1000)
       expect(overlay.style.opacity).toBe('0')
       expect(overlay.style.visibility).toBe('hidden')
+      expect(overlay.style.transitionDuration).toBe(`${DEFAULT_OPTIONS.fadeOutMs}ms`)
 
-      // Scrolling reveals it again, even with the pointer elsewhere.
+      // Even after the fade-out, scrolling still keeps it hidden.
       scrollport.dispatchEvent(new Event('scroll'))
-      expect(overlay.style.opacity).toBe('1')
-      expect(overlay.style.visibility).toBe('visible')
+      expect(overlay.style.opacity).toBe('0')
+      expect(overlay.style.visibility).toBe('hidden')
       rail.dispose()
     } finally {
       vi.useRealTimers()

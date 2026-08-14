@@ -7,7 +7,9 @@ vertically centered on the right side of the transcript, just left of the
 scrollbar, with one clickable marker bar per user message — assistant replies
 are not marked. Clicking a marker smooth-scrolls
 the transcript so that conversation lands near the top, so you can jump around
-a long session without dragging the scrollbar or scrolling past tool spam.
+a long session without dragging the scrollbar or scrolling past tool spam. The
+pill stays out of the way while the transcript scrolls or streams: it appears
+only when the pointer moves near it and fades out once the pointer leaves.
 
 ![Screenshot: the indicator pill on the right edge of the transcript](image.png)
 
@@ -35,10 +37,12 @@ dsh plugin --profile web add github:smanx/dsh-conversation-indicator#main
 ```
 
 Restart the web server once so the boot manifest composes the new client
-bundle, then refresh the page. The pill appears as soon as the current session
-has more than one screen of content (it hides when the transcript does not
-overflow). To update, run the same command again — pnpm re-resolves the git
-dependency to the latest commit.
+bundle, then refresh the page. The pill stays hidden while the transcript
+scrolls or streams — move the pointer near it (the right edge, just left of
+the scrollbar) to reveal it, and it fades out when the pointer leaves. It only
+exists at all when the current session has more than one screen of content (it
+hides when the transcript does not overflow). To update, run the same command
+again — pnpm re-resolves the git dependency to the latest commit.
 
 For development against the working tree (live rebuilds, no re-install), point
 the profile at the local checkout instead:
@@ -68,7 +72,8 @@ Set them from DevTools and reload; changes apply on the next plugin mount.
 | `scrollPadding` | `12` | Extra px kept above the target row when jumping. |
 | `hoverZoneX` | `28` | Hot zone around the panel (px, horizontal) that reveals it on hover. |
 | `hoverZoneY` | `24` | Hot zone around the panel (px, vertical) that reveals it on hover. |
-| `idleHideMs` | `900` | Ms of no pointer/scroll activity before the panel fades out. |
+| `idleHideMs` | `450` | Ms of no pointer activity before the panel starts fading out. |
+| `fadeOutMs` | `400` | Panel fade-out animation duration in ms (fade-in stays at 200ms). |
 
 ```js
 localStorage["dsh-conversation-indicator.options"] = JSON.stringify({

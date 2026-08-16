@@ -1,79 +1,61 @@
 # dsh-conversation-indicator
 
-> English | [中文版](README.zh-CN.md)
+> 中文 | [English](README.en.md)
 
-Conversation indicator for the DeepSeek Harness web GUI. A compact pill sits
-vertically centered on the right side of the transcript, just left of the
-scrollbar, with one clickable marker bar per user message — assistant replies
-are not marked. Clicking a marker smooth-scrolls
-the transcript so that conversation lands near the top, so you can jump around
-a long session without dragging the scrollbar or scrolling past tool spam. The
-pill stays out of the way while the transcript scrolls or streams: it appears
-only when the pointer moves near it and fades out once the pointer leaves.
+面向 DeepSeek Harness Web GUI 的对话指示器插件。一个紧凑的胶囊面板垂直居中显示在对话区的右侧、紧贴滚动条左侧；每条**用户消息**对应一条可点击的指示条（DOM kind 为 `user`）——助手回复默认不标记。点击指示条会让对话区平滑滚动到该对话附近，在长会话中跳转时无需拖动滚动条，也不必划过大量工具调用内容。面板在对话区滚动或流式输出时保持隐藏：只有鼠标移到它附近时才出现，移开后淡出。
 
-![Screenshot: the indicator pill on the right edge of the transcript](image.png)
+![截图：对话区右侧的对话指示器面板](image.png)
 
-*Hover a marker for the summary tooltip; click it to jump to that conversation.*
+*悬停标记可查看对话摘要，点击标记可跳转到对应对话。*
 
 ```
-browser: watches [data-conversation-scroll] (the app's transcript scrollport)
-         -> reads [data-chat-anchor-key] rows, filtered by data-chat-flow-kind
-         -> fixed pill overlay, vertically centered near the right edge
-         -> one marker bar per row, positioned by content ratio (contentTop / scrollHeight)
-         -> click -> scrollport.scrollTo({ top: contentTop - padding, behavior: 'smooth' })
+浏览器端: 监听 [data-conversation-scroll]（应用的对话滚动容器）
+         -> 读取 [data-chat-anchor-key] 行，按 data-chat-flow-kind 过滤
+         -> 固定定位的胶囊浮层，垂直居中于右侧边缘
+         -> 每行一个指示条，按内容比例定位（contentTop / scrollHeight）
+         -> 点击 -> scrollport.scrollTo({ top: contentTop - padding, behavior: 'smooth' })
 ```
 
-No harness change is needed and nothing runs server-side: the host entry is a
-no-op; the whole plugin is the client bundle served at
-`/plugins/dsh-conversation-indicator/client.js`.
+无需改动 harness，也没有任何服务端逻辑：宿主入口是空操作，整个插件就是浏览器端 bundle，由 `/plugins/dsh-conversation-indicator/client.js` 提供。
 
-## Install
+## 安装
 
-From the GitHub repository (pnpm's `github:` git-dependency shorthand for
-`git+ssh://git@github.com/smanx/dsh-conversation-indicator.git#main`):
+从 GitHub 仓库安装（pnpm 的 `github:` 形式是
+`git+ssh://git@github.com/smanx/dsh-conversation-indicator.git#main` 的简写）：
 
 ```sh
 dsh plugin --profile web add github:smanx/dsh-conversation-indicator#main
 ```
 
-Restart the web server once so the boot manifest composes the new client
-bundle, then refresh the page. The pill stays hidden while the transcript
-scrolls or streams — move the pointer near it (the right edge, just left of
-the scrollbar) to reveal it, and it fades out when the pointer leaves. It only
-exists at all when the current session has more than one screen of content (it
-hides when the transcript does not overflow). To update, run the same command
-again — pnpm re-resolves the git dependency to the latest commit.
+首次安装后需要重启一次 Web 服务器，让启动清单把新的客户端 bundle 编进去，然后刷新页面。胶囊面板在对话区滚动或流式输出时保持隐藏——把鼠标移到它附近（右侧边缘、紧贴滚动条左侧）才会显示，鼠标移开后淡出。只有当前会话内容超过一屏时面板才会存在（对话区没有溢出时自动隐藏）。更新插件时重新执行同一条命令即可——pnpm 会按 git 依赖重新解析到最新提交。
 
-For development against the working tree (live rebuilds, no re-install), point
-the profile at the local checkout instead:
+开发时如果希望直接使用本地工作目录（改完代码刷新即可，无需重新安装），可以把 profile 指向本地路径：
 
 ```sh
 dsh plugin --profile web add file:C:/mydata/codes/dsh-conversation-indicator
 ```
 
-## Options
+## 配置项
 
-The plugin is self-contained and keeps its preferences in the browser
-(`localStorage["dsh-conversation-indicator.options"]`, JSON, partial merge).
-Set them from DevTools and reload; changes apply on the next plugin mount.
+插件完全自包含，偏好设置保存在浏览器里（`localStorage["dsh-conversation-indicator.options"]`，JSON，部分合并）。在 DevTools 中设置后刷新页面即可生效（下次插件挂载时应用）。
 
-| Key | Default | Effect |
+| 键 | 默认值 | 作用 |
 | --- | --- | --- |
-| `enabled` | `true` | Master switch. |
-| `markKinds` | `["user"]` | Row kinds to mark (`data-chat-flow-kind`); `"*"` marks every rendered row. Assistant replies render as kind `assistant-step` and are not marked by default — add `"assistant-step"` (or `"*"`) to mark them too. Other kinds: `steering`, `context`, `tool-call`, `command`, `compaction`, `manual-compaction`, `model-retry`, `turn-error`, `turn-max-tokens`, `turn-tail`, `unknown`. |
-| `panelWidth` | `26` | Panel (pill) width in px. |
-| `markerSize` | `6` | Marker bar height in px. |
-| `rightMargin` | `10` | Gap between the panel and the scrollport's right edge in px. |
-| `panelHeightRatio` | `0.5` | Panel height as a fraction of the scrollport height (markers stay concentrated in the middle band). |
-| `minPanelHeight` / `maxPanelHeight` | `140` / `520` | Panel height bounds in px. |
-| `showCount` | `true` | Small conversation-count badge at the panel's bottom. |
-| `tooltips` | `true` | Hover summary tooltip: kind label + the row's text (UI chrome stripped). |
-| `summaryMaxChars` | `200` | Max characters of the hover summary body. |
-| `scrollPadding` | `12` | Extra px kept above the target row when jumping. |
-| `hoverZoneX` | `28` | Hot zone around the panel (px, horizontal) that reveals it on hover. |
-| `hoverZoneY` | `24` | Hot zone around the panel (px, vertical) that reveals it on hover. |
-| `idleHideMs` | `450` | Ms of no pointer activity before the panel starts fading out. |
-| `fadeOutMs` | `400` | Panel fade-out animation duration in ms (fade-in stays at 200ms). |
+| `enabled` | `true` | 总开关。 |
+| `markKinds` | `["user"]` | 要标记的行类型（`data-chat-flow-kind`）；`"*"` 标记所有渲染出的行。助手回复的实际 kind 是 `assistant-step`，默认不标记——想标记的话加入 `"assistant-step"`（或 `"*"`）即可。其他类型：`steering`、`context`、`tool-call`、`command`、`compaction`、`manual-compaction`、`model-retry`、`turn-error`、`turn-max-tokens`、`turn-tail`、`unknown`。 |
+| `panelWidth` | `26` | 面板（胶囊）宽度，单位 px。 |
+| `markerSize` | `6` | 指示条高度，单位 px。 |
+| `rightMargin` | `10` | 面板与滚动容器右边缘的间距，单位 px。 |
+| `panelHeightRatio` | `0.5` | 面板高度占滚动容器高度的比例（指示条集中在中间区域）。 |
+| `minPanelHeight` / `maxPanelHeight` | `140` / `520` | 面板高度上下限，单位 px。 |
+| `showCount` | `true` | 面板底部显示对话总数小徽标。 |
+| `tooltips` | `true` | 悬停摘要提示：类型标签 + 该行正文（剔除按钮/图标等 UI 元素）。 |
+| `summaryMaxChars` | `200` | 悬停摘要正文的最大字符数。 |
+| `scrollPadding` | `12` | 跳转时目标行上方保留的额外间距，单位 px。 |
+| `hoverZoneX` | `28` | 面板周围的热区（水平方向，px），鼠标靠近时显示面板。 |
+| `hoverZoneY` | `24` | 面板周围的热区（垂直方向，px），鼠标靠近时显示面板。 |
+| `idleHideMs` | `450` | 无鼠标活动多少毫秒后面板开始淡出。 |
+| `fadeOutMs` | `400` | 面板淡出动画时长（ms），淡入保持 200ms。 |
 
 ```js
 localStorage["dsh-conversation-indicator.options"] = JSON.stringify({
@@ -83,49 +65,39 @@ localStorage["dsh-conversation-indicator.options"] = JSON.stringify({
 })
 ```
 
-## Model experience
+## 对模型的影响
 
-| Aspect | Effect |
+| 方面 | 影响 |
 | --- | --- |
-| Token cost | None — indicators are UI-only and never enter a request. |
-| Tool calls | None — the model gets no new tool. |
-| Session log | Unchanged — the plugin reads the rendered DOM only, adds no events. |
-| Prompt | Unchanged — no system-prompt section is registered. |
+| Token 消耗 | 无——指示器纯 UI，从不进入任何请求。 |
+| 工具调用 | 无——模型不会获得新工具。 |
+| 会话日志 | 不变——插件只读取渲染出的 DOM，不添加任何事件。 |
+| 提示词 | 不变——不注册任何系统提示词片段。 |
 
-## Permission boundary
+## 权限边界
 
-- The client observes the transcript scrollport and the rows the web app
-  already renders (`[data-chat-anchor-key]` / `[data-chat-flow-kind]`); it
-  writes nothing to the session log and registers no model-facing tools.
-- The rail is a `pointer-events: none` overlay; only the small markers are
-  interactive, so the scrollbar and the conversation remain fully usable.
-- Marker positions are layout-derived (proportional to the row's place in the
-  scroll content); no conversation content is copied or stored.
+- 客户端只观察应用已经渲染的对话滚动容器和行（`[data-chat-anchor-key]` / `[data-chat-flow-kind]`）；不写入会话日志，也不注册任何面向模型的功能。
+- 胶囊面板是 `pointer-events: none` 的浮层，只有小指示条可交互，滚动条和对话内容完全不受影响。
+- 指示条位置由布局推导（与该行在滚动内容中的位置成比例）；不复制、不存储任何对话内容。
 
-## Development
+## 开发
 
 ```sh
 pnpm install
-pnpm run check    # typecheck + vitest + build (lib/ committed with source)
-pnpm run test     # vitest (geometry / kind / options / rail DOM behavior)
-pnpm run build    # esbuild host + client bundles, tsc declarations
+pnpm run check    # typecheck + vitest + build（lib/ 与源码一起提交）
+pnpm run test     # vitest（geometry / kind / options / rail DOM 行为）
+pnpm run build    # esbuild 宿主 + 客户端 bundle，tsc 类型声明
 ```
 
-The plugin has no dependency on the harness checkout: the client bundle is
-self-contained vanilla DOM, so `pnpm install` needs no `../dsh` sibling.
+插件不依赖 harness 代码目录：客户端 bundle 是自包含的纯 DOM 实现，`pnpm install` 不需要 `../dsh` 同级目录。
 
-## Known limitations
+## 已知限制
 
-- Markers reflect the currently loaded history window; very old rows that the
-  web app has not rendered yet cannot be marked (paging in more history adds
-  their markers).
-- The rail is drawn near the scrollbar of the active conversation view; it
-  does not overlay other views (trajectory, details panel).
-- Options are read at plugin mount; toggling `localStorage` live takes effect
-  on the next mount (page reload or view remount).
-- Smooth scrolling is animated by the browser; clicking many markers in
-  quick succession may not interrupt the current animation.
+- 指示条反映的是当前已加载的历史窗口；Web 应用尚未渲染的极早行无法标记（翻页加载更多历史后会出现对应指示条）。
+- 面板绘制在当前会话视图的滚动条附近；不会覆盖其他视图（轨迹视图、详情面板）。
+- 配置在插件挂载时读取；运行时修改 `localStorage` 需要下次挂载（刷新页面或视图重挂载）才生效。
+- 平滑滚动由浏览器驱动；快速连点多个指示条可能无法打断当前动画。
 
-## License
+## 许可证
 
 MIT

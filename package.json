@@ -1,5 +1,5 @@
 {
-  "name": "dsh-conversation-indicator",
+  "name": "@smanx/dsh-conversation-indicator",
   "description": "Conversation indicator for the DeepSeek Harness web GUI: clickable markers along the transcript scrollbar that jump to the corresponding message or turn.",
   "version": "0.1.0",
   "license": "MIT",

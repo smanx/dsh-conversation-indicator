@@ -1,4 +1,4 @@
-# dsh-conversation-indicator
+# @smanx/dsh-conversation-indicator
 
 > [中文](README.md) | English
 
@@ -25,7 +25,7 @@ browser: watches [data-conversation-scroll] (the app's transcript scrollport)
 
 No harness change is needed and nothing runs server-side: the host entry is a
 no-op; the whole plugin is the client bundle served at
-`/plugins/dsh-conversation-indicator/client.js`.
+`/plugins/@smanx/dsh-conversation-indicator/client.js`.
 
 ## Install
 
@@ -35,6 +35,10 @@ From the GitHub repository (pnpm's `github:` git-dependency shorthand for
 ```sh
 dsh plugin --profile web add github:smanx/dsh-conversation-indicator#main
 ```
+
+After install the plugin shows up as `@smanx/dsh-conversation-indicator` in the
+plugin inventory and the profile dependencies (npm scope = developer name
+`smanx` + plugin name).
 
 Restart the web server once so the boot manifest composes the new client
 bundle, then refresh the page. The pill stays hidden while the transcript

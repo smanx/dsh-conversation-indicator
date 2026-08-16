@@ -1,9 +1,9 @@
 /**
- * dsh-conversation-indicator build.
+ * @smanx/dsh-conversation-indicator build.
  *
  * The web server serves exactly one file per plugin
- * (/plugins/dsh-conversation-indicator/client.js), so the client half is one
- * CJS bundle wrapped in the ModuleLoader factory handshake; the bundle is
+ * (/plugins/@smanx/dsh-conversation-indicator/client.js), so the client half is
+ * one CJS bundle wrapped in the ModuleLoader factory handshake; the bundle is
  * self-contained (no @deepseek-ai or react imports), so nothing stays
  * external. The host half is plain ESM for Node — a no-op entry the profile's
  * Loader mounts harmlessly. tsc then emits the lib/types declarations.
@@ -35,7 +35,7 @@ await build({
   target: ['es2022'],
   sourcemap: true,
   banner: {
-    js: "window.__ModuleLoader__.load({ id: 'dsh-conversation-indicator', factory: (require) => { var module = { exports: {} }; var exports = module.exports;",
+    js: "window.__ModuleLoader__.load({ id: '@smanx/dsh-conversation-indicator', factory: (require) => { var module = { exports: {} }; var exports = module.exports;",
   },
   footer: {
     js: 'return module.exports; } });',

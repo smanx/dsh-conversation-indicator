@@ -1,4 +1,4 @@
-# dsh-conversation-indicator
+# @smanx/dsh-conversation-indicator
 
 > 中文 | [English](README.en.md)
 
@@ -16,7 +16,7 @@
          -> 点击 -> scrollport.scrollTo({ top: contentTop - padding, behavior: 'smooth' })
 ```
 
-无需改动 harness，也没有任何服务端逻辑：宿主入口是空操作，整个插件就是浏览器端 bundle，由 `/plugins/dsh-conversation-indicator/client.js` 提供。
+无需改动 harness，也没有任何服务端逻辑：宿主入口是空操作，整个插件就是浏览器端 bundle，由 `/plugins/@smanx/dsh-conversation-indicator/client.js` 提供。
 
 ## 安装
 
@@ -26,6 +26,8 @@
 ```sh
 dsh plugin --profile web add github:smanx/dsh-conversation-indicator#main
 ```
+
+安装后插件以 `@smanx/dsh-conversation-indicator` 的名称出现在插件列表与 profile 依赖中（npm scope 即开发者名 `smanx` + 插件名）。
 
 首次安装后需要重启一次 Web 服务器，让启动清单把新的客户端 bundle 编进去，然后刷新页面。胶囊面板在对话区滚动或流式输出时保持隐藏——把鼠标移到它附近（右侧边缘、紧贴滚动条左侧）才会显示，鼠标移开后淡出。只有当前会话内容超过一屏时面板才会存在（对话区没有溢出时自动隐藏）。更新插件时重新执行同一条命令即可——pnpm 会按 git 依赖重新解析到最新提交。
 

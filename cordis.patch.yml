@@ -1,7 +1,7 @@
-# dsh-conversation-indicator bundle patch: mount the plugin under its package
-# name, resolved through the profile's node_modules. The client half
+# @smanx/dsh-conversation-indicator bundle patch: mount the plugin under its
+# package name, resolved through the profile's node_modules. The client half
 # (lib/client.js) does all the work; the host half is a no-op, so the row is
 # harmless server-side and only composes the browser bundle into the web boot.
 - insert:
-    - id: dsh-conversation-indicator
-      name: dsh-conversation-indicator
+    - id: @smanx/dsh-conversation-indicator
+      name: @smanx/dsh-conversation-indicator

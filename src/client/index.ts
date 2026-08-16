@@ -1,5 +1,5 @@
 /**
- * dsh-conversation-indicator client entry: the browser half that draws
+ * @smanx/dsh-conversation-indicator client entry: the browser half that draws
  * clickable conversation markers along the transcript scrollbar.
  *
  * The plugin is self-contained (no harness service is required): it watches
@@ -14,7 +14,7 @@
 import { loadOptions } from './options.ts'
 import { Rail, SCROLLPORT_SELECTOR } from './rail.ts'
 
-export const name = 'dsh-conversation-indicator'
+export const name = '@smanx/dsh-conversation-indicator'
 
 /** The indicator needs no framework service; it talks to the DOM only. */
 export const inject: readonly string[] = []
@@ -52,7 +52,7 @@ class Controller {
         try {
           this.rails.set(element, new Rail(element))
         } catch (error) {
-          console.warn('[dsh-conversation-indicator] rail attach failed', error)
+          console.warn('[@smanx/dsh-conversation-indicator] rail attach failed', error)
         }
       }
     }

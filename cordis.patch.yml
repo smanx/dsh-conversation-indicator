@@ -3,5 +3,5 @@
 # (lib/client.js) does all the work; the host half is a no-op, so the row is
 # harmless server-side and only composes the browser bundle into the web boot.
 - insert:
-    - id: @smanx/dsh-conversation-indicator
-      name: @smanx/dsh-conversation-indicator
+    - id: "@smanx/dsh-conversation-indicator"
+      name: "@smanx/dsh-conversation-indicator"
